@@ -293,10 +293,7 @@ mod tests {
         assert!(tok.is_ok());
     }
 
-    #[cfg(all(
-        not(target_os = "windows"),
-        not(all(target_os = "linux", target_arch = "aarch64"))
-    ))]
+    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
     #[test]
     #[ignore]
     fn test_kiwi_korean_tokenization() {
@@ -306,10 +303,7 @@ mod tests {
         assert!(!tokens.is_empty());
     }
 
-    #[cfg(all(
-        not(target_os = "windows"),
-        not(all(target_os = "linux", target_arch = "aarch64"))
-    ))]
+    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
     #[test]
     #[ignore]
     fn test_kiwi_english_tokenization() {
@@ -318,10 +312,7 @@ mod tests {
         assert!(!tokens.is_empty());
     }
 
-    #[cfg(all(
-        not(target_os = "windows"),
-        not(all(target_os = "linux", target_arch = "aarch64"))
-    ))]
+    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
     #[test]
     #[ignore]
     fn test_kiwi_mixed_tokenization() {
@@ -330,10 +321,7 @@ mod tests {
         assert!(!tokens.is_empty());
     }
 
-    #[cfg(all(
-        not(target_os = "windows"),
-        not(all(target_os = "linux", target_arch = "aarch64"))
-    ))]
+    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
     #[test]
     #[ignore]
     fn test_kiwi_empty() {
@@ -342,10 +330,7 @@ mod tests {
         assert!(tokens.is_empty());
     }
 
-    #[cfg(all(
-        not(target_os = "windows"),
-        not(all(target_os = "linux", target_arch = "aarch64"))
-    ))]
+    #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
     #[test]
     #[ignore]
     fn test_create_tokenizer_kiwi() {

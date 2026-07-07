@@ -614,12 +614,6 @@ pub fn run_set(key: &str, value: &str) -> Result<()> {
             if !["lindera", "kiwi"].contains(&value) {
                 anyhow::bail!("invalid tokenizer: '{}'. Valid: lindera, kiwi", value);
             }
-            #[cfg(target_os = "windows")]
-            if value == "kiwi" {
-                eprintln!(
-                    "Warning: kiwi tokenizer is not supported on Windows. BM25 will fall back to lindera."
-                );
-            }
             config.search.tokenizer = value.to_string();
         }
         "search.default_limit" => {

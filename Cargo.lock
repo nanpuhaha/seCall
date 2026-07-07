@@ -1832,7 +1832,7 @@ dependencies = [
 [[package]]
 name = "kiwi-rs"
 version = "0.1.4"
-source = "git+https://github.com/yeonsh/kiwi-rs?rev=668a7c024f516496be027926c66c7d45d3b799ba#668a7c024f516496be027926c66c7d45d3b799ba"
+source = "git+https://github.com/nanpuhaha/kiwi-rs?rev=cd39b4109ee6b476a393d281d56a50d01d7aaf77#cd39b4109ee6b476a393d281d56a50d01d7aaf77"
 dependencies = [
  "regex",
 ]

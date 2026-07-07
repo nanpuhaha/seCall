@@ -61,7 +61,13 @@ sysinfo = "0.34"
 
 # kiwi-rs 0.1.4 is ABI-incompatible with libkiwi >= 0.23.0 (kiwi_analyze_option_t
 # gained typo_transformer/typo_threshold; by-value struct → segfault in kiwi_analyze).
+# Also carries a fix on top of yeonsh's ABI fix: find_asset_url() stopped at the
+# first '}' after an asset's "name" field, which is the *nested* "uploader"
+# object's closing brace in GitHub's releases API shape — so auto-download of
+# the libkiwi binary always failed with "asset not found" on every platform
+# (Windows, macOS, Linux alike). Verified end-to-end on Windows: auto-download
+# + KiwiTokenizer::analyze() both work with this fork.
 # Remove once upstream releases a fixed version (> 0.1.4).
 [patch.crates-io]
-# (branch: fix/analyze-option-abi-kiwi-0.23 — rev-pinned for reproducible builds)
-kiwi-rs = { git = "https://github.com/yeonsh/kiwi-rs", rev = "668a7c024f516496be027926c66c7d45d3b799ba" }
+# (branch: fix/asset-url-nested-object, based on yeonsh's fix/analyze-option-abi-kiwi-0.23 — rev-pinned for reproducible builds)
+kiwi-rs = { git = "https://github.com/nanpuhaha/kiwi-rs", rev = "cd39b4109ee6b476a393d281d56a50d01d7aaf77" }

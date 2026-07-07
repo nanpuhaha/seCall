@@ -101,23 +101,13 @@ fn run_interactive() -> Result<()> {
 
     // Step 4: 토크나이저
     println!("  Step 4/6: 토크나이저");
-    #[cfg(not(target_os = "windows"))]
     let tokenizer_items = vec![
         "lindera — 한국어+일본어 형태소 분석 (범용)",
-        "kiwi — 한국어 전용, 더 정확 (macOS/Linux만 지원)",
+        "kiwi — 한국어 전용, 더 정확",
     ];
-    #[cfg(target_os = "windows")]
-    let tokenizer_items = vec!["lindera — 한국어+일본어 형태소 분석 (범용)"];
 
     let tokenizer_default = if config.search.tokenizer == "kiwi" {
-        #[cfg(not(target_os = "windows"))]
-        {
-            1usize
-        }
-        #[cfg(target_os = "windows")]
-        {
-            0usize
-        }
+        1usize
     } else {
         0usize
     };
@@ -128,19 +118,11 @@ fn run_interactive() -> Result<()> {
         .default(tokenizer_default)
         .interact()?;
 
-    #[cfg(not(target_os = "windows"))]
-    {
-        config.search.tokenizer = if tokenizer_sel == 1 {
-            "kiwi".to_string()
-        } else {
-            "lindera".to_string()
-        };
-    }
-    #[cfg(target_os = "windows")]
-    {
-        let _ = tokenizer_sel;
-        config.search.tokenizer = "lindera".to_string();
-    }
+    config.search.tokenizer = if tokenizer_sel == 1 {
+        "kiwi".to_string()
+    } else {
+        "lindera".to_string()
+    };
     println!();
 
     // Step 5: 임베딩 백엔드
